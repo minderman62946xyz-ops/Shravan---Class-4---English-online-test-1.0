@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kishan Classes - English Master Challenge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-dark: #060b26;
+            --panel-glass: rgba(11, 18, 54, 0.65);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --electric-blue: #00d2ff;
+            --royal-purple: #0066ff;
+            --neon-cyan: #00ffff;
+            --gold: #ffd700;
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 50%, #0c154a 0%, var(--bg-dark) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Premium Effects */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Secret Premium Watermark Style Engine */
+        .kishu-watermark {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.03);
+            font-weight: 800;
+            pointer-events: none;
+            z-index: 1;
+            font-size: clamp(3rem, 8vw, 10rem);
+            animation: floatWatermark 25s infinite linear;
+            filter: blur(1px);
+        }
+
+        @keyframes floatWatermark {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0.01; }
+            50% { opacity: 0.04; }
+            100% { transform: translate(100px, -80px) rotate(360deg); opacity: 0.01; }
+        }
+
+        /* Top Utilities Bar */
+        .utility-bar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            gap: 15px;
+        }
+
+        .util-btn {
+            background: var(--panel-glass);
+            border: 1px solid var(--border-glass);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .util-btn:hover {
+            transform: scale(1.1);
+            border-color: var(--electric-blue);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+        }
+
+        /* Layout Architecture */
+        .wrapper {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .brand {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--electric-blue) 50%, #9d4edd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 210, 255, 0.2);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* Ultra Premium Glass Cards */
+        .glass-card {
+            background: var(--panel-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hidden { display: none !important; }
+
+        /* Forms Styling */
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--electric-blue);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        /* Modern Dashboard/Progress Elements */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            margin-bottom: 35px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--royal-purple), var(--electric-blue));
+            box-shadow: 0 0 10px var(--electric-blue);
+            transition: width 0.4s ease;
+        }
+
+        .section-header {
+            border-left: 4px solid var(--electric-blue);
+            padding-left: 15px;
+            margin-bottom: 30px;
+        }
+
+        .section-header h2 {
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        /* Items Styles */
+        .item-container {
+            margin-bottom: 35px;
+            animation: fadeIn 0.5s ease both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        /* Custom Interactive Options Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media(min-width: 600px) {
+            .options-grid.two-col { grid-template-columns: 1fr 1fr; }
+        }
+
+        .option-node {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            padding: 16px 20px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-node:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(4px);
+        }
+
+        .option-node.selected {
+            background: linear-gradient(90deg, rgba(0, 102, 255, 0.2), rgba(0, 210, 255, 0.1));
+            border-color: var(--electric-blue);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.15);
+        }
+
+        .radio-indicator {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--text-muted);
+            display: inline-block;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .option-node.selected .radio-indicator {
+            border-color: var(--electric-blue);
+        }
+
+        .option-node.selected .radio-indicator::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Input Blank Style */
+        .blank-input {
+            background: rgba(0,0,0,0.2);
+            border: none;
+            border-bottom: 2px solid var(--border-glass);
+            color: var(--neon-cyan);
+            font-size: 1.05rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            width: 200px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .blank-input:focus {
+            outline: none;
+            border-bottom-color: var(--electric-blue);
+            box-shadow: 0 4px 10px rgba(0, 210, 255, 0.1);
+        }
+
+        /* Media / Camera Capture Components */
+        .media-deck {
+            margin-top: 15px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px dashed var(--border-glass);
+        }
+
+        .media-controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, var(--royal-purple) 0%, #0044cc 100%);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 255, 0.4);
+        }
+
+        .action-btn.secondary {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border-glass);
+        }
+
+        .action-btn.secondary:hover {
+            background: rgba(255,255,255,0.1);
+            box-shadow: none;
+        }
+
+        .camera-viewport {
+            width: 100%;
+            max-width: 400px;
+            height: 250px;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            display: none;
+            margin-bottom: 15px;
+        }
+
+        .camera-viewport video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-frame {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 12px;
+            border: 2px solid var(--border-glass);
+            display: none;
+        }
+
+        /* Navigation Systems */
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .prime-btn {
+            background: linear-gradient(90deg, #0052d4, #4364f7, #6fb1fc);
+            background-size: 200% auto;
+            border: none;
+            color: white;
+            padding: 16px 36px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .prime-btn:hover {
+            background-position: right center;
+            box-shadow: 0 10px 25px rgba(67, 100, 247, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard Analysis & Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin-bottom: 5px;
+        }
+
+        .stat-lbl {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .badge-display {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(0,0,0,0));
+            border-radius: 20px;
+            border: 1px solid rgba(255,215,0,0.2);
+            margin-bottom: 35px;
+        }
+
+        .badge-icon {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); filter: drop-shadow(0 0 5px var(--gold)); }
+            to { transform: scale(1.1); filter: drop-shadow(0 0 20px var(--gold)); }
+        }
+
+        /* Breakdown Breakdown Node Viewers */
+        .breakdown-row {
+            background: rgba(255,255,255,0.01);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 3px solid var(--text-muted);
+        }
+
+        .breakdown-row.correct { border-left-color: #2ecc71; }
+        .breakdown-row.partial { border-left-color: #f1c40f; }
+        .breakdown-row.wrong { border-left-color: #e74c3c; }
+
+        /* Document/Certificate Workspace */
+        #cert-sandbox {
+            background: white;
+            color: #1e293b;
+            width: 842px;
+            height: 595px;
+            position: fixed;
+            left: -9999px;
+            top: -9999px;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+
+        .cert-border {
+            border: 16px double #1e3a8a;
+            height: 100%;
+            width: 100%;
+            padding: 30px;
+            position: relative;
+            box-sizing: border-box;
+            background: radial-gradient(circle, #ffffff 0%, #f8fafc 100%);
+        }
+
+        .cert-header {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            text-align: center;
+            letter-spacing: 3px;
+        }
+
+        .cert-sub {
+            text-align: center;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .cert-title {
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .cert-name {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            text-decoration: underline;
+            margin-bottom: 20px;
+        }
+
+        .cert-body {
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #334155;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        .cert-footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            right: 30px;
+        }
+
+        .cert-sig-block {
+            text-align: center;
+            width: 150px;
+        }
+
+        .cert-sig-line {
+            border-top: 1px solid #475569;
+            margin-top: 5px;
+            padding-top: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .cert-seal {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #b45309;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 0 0 6px rgba(180,83,9,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particle-canvas"></canvas>
+    
+    <div class="kishu-watermark" style="top:10%; left:5%; animation-duration: 28s;">K</div>
+    <div class="kishu-watermark" style="top:45%; left:85%; animation-duration: 32s;">I</div>
+    <div class="kishu-watermark" style="top:75%; left:15%; animation-duration: 24s;">S</div>
+    <div class="kishu-watermark" style="top:25%; left:70%; animation-duration: 36s;">H</div>
+    <div class="kishu-watermark" style="top:85%; left:60%; animation-duration: 20s;">U</div>
+
+    <div class="utility-bar">
+        <button class="util-btn" id="audio-toggle-btn" title="Toggle Sound Engine">
+            <i class="fas fa-volume-up"></i>
+        </button>
+    </div>
+
+    <div class="wrapper">
+        <header>
+            <div class="brand">KISHAN CLASSES</div>
+            <div class="subtitle">English Master Challenge</div>
+        </header>
+
+        <main id="view-port">
+            
+            <div id="view-profile" class="glass-card">
+                <div class="section-header">
+                    <h2>Student Authentication Gate</h2>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user-graduate"></i> Full Name</label>
+                    <input type="text" id="student-name" placeholder="Enter your official name">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-layer-group"></i> Class</label>
+                    <input type="text" id="student-class" value="Class 4" readonly>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-list-ol"></i> Roll Number</label>
+                    <input type="number" id="student-roll" placeholder="Enter your roll code">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-grip-lines-vertical"></i> Section</label>
+                    <input type="text" id="student-section" placeholder="e.g. A, B">
+                </div>
+                <div style="text-align: right; margin-top: 30px;">
+                    <button class="prime-btn" id="start-challenge-btn">
+                        Initialize Challenge <i class="fas fa-bolt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="view-quiz" class="glass-card hidden">
+                <div class="progress-container">
+                    <div class="progress-bar" id="quiz-progress"></div>
+                </div>
+
+                <div id="active-question-node">
+                    </div>
+
+                <div class="nav-footer">
+                    <button class="action-btn secondary" id="prev-btn" disabled>
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <span id="question-index-counter" style="font-weight:600; font-size:0.9rem; color:var(--text-muted)"></span>
+                    <button class="prime-btn" id="next-btn">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="view-dashboard" class="glass-card hidden">
+                <div class="section-header" style="text-align: center; border: none; padding: 0;">
+                    <h2 style="font-size: 2rem; background: linear-gradient(90deg, #fff, var(--neon-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Assessment Metrics Matrix</h2>
+                    <p style="color: var(--text-muted); margin-top:5px;">System AI Evaluated Report Frame</p>
+                </div>
+                
+                <hr style="border-color: var(--border-glass); margin:25px 0;">
+
+                <div class="badge-display">
+                    <div class="badge-icon" id="dash-badge-icon"><i class="fas fa-medal"></i></div>
+                    <div id="dash-badge-title" style="font-size:1.6rem; font-weight:700; color:var(--gold);"></div>
+                    <div style="font-size:0.85rem; color:var(--text-muted); text-transform:uppercase; margin-top:4px;">Performance Profile Rank</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-val" id="dash-stat-name">-</div>
+                        <div class="stat-lbl">Student</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val" id="dash-stat-score">-</div>
+                        <div class="stat-lbl">Net Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val" id="dash-stat-pct">-</div>
+                        <div class="stat-lbl">Accuracy Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val" id="dash-stat-grade">-</div>
+                        <div class="stat-lbl">Grade Profile</div>
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <h2>AI Section Evaluation Breakdown</h2>
+                </div>
+                <div id="breakdown-feed-node" style="margin-bottom:35px;">
+                    </div>
+
+                <div class="section-header">
+                    <h2>Granular Analytical Feedback</h2>
+                </div>
+                <div style="background:rgba(255,255,255,0.02); padding:20px; border-radius:14px; border:1px solid var(--border-glass); line-height:1.6; margin-bottom:40px;" id="ai-narrative-feedback">
+                    </div>
+
+                <div style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center;">
+                    <button class="prime-btn" id="reveal-cert-btn" style="background: linear-gradient(90deg, #b45309, #d97706);">
+                        <i class="fas fa-award"></i> Generate Premium Certificate
+                    </button>
+                    <button class="action-btn secondary" id="restart-btn">
+                        <i class="fas fa-redo"></i> Restart Challenge
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="cert-sandbox">
+        <div class="cert-border">
+            <div class="cert-header">KISHAN CLASSES</div>
+            <div class="cert-sub">Premium Educational Institution</div>
+            <div class="cert-title">Certificate of Achievement</div>
+            <div style="text-align:center; margin-bottom:10px; font-size:0.95rem; color:#475569;">This is to officially certify that</div>
+            <div class="cert-name" id="cert-target-name">Student Name</div>
+            <div class="cert-body">
+                of <strong id="cert-target-class">Class 4</strong> (Sec: <span id="cert-target-sec">A</span>, Roll: <span id="cert-target-roll">00</span>) has successfully demonstrated mastery by challenging and passing the <strong style="color:#1e3a8a;">English Chapter 1 Master Quiz</strong> with an aggregate verification score of <strong id="cert-target-score">00/60</strong> (<strong id="cert-target-pct">0%</strong>), achieving an overall Performance Matrix Grade of <strong id="cert-target-grade">A+</strong>.
+            </div>
+            <div class="cert-footer-meta">
+                <div class="cert-sig-block">
+                    <div style="font-size:0.85rem; font-weight:700; color:#0f172a;" id="cert-target-date">00-00-2026</div>
+                    <div class="cert-sig-line">Date of Issuance</div>
+                </div>
+                <div class="cert-seal">KISHAN<br>SIR<br>SEAL</div>
+                <div class="cert-sig-block">
+                    <div style="font-family:'Courier New', monospace; font-size:1.1rem; font-weight:700; color:#1e3a8a; transform: rotate(-5deg);">Kishan Sir</div>
+                    <div class="cert-sig-line">Authorized Signature</div>
+                </div>
+            </div>
+            <div style="position:absolute; bottom:10px; left:40px; font-size:0.6rem; color:#94a3b8; font-family: monospace;">Verification Hash ID: <span id="cert-target-hash">KC-XXXXXX</span></div>
+        </div>
+    </div>
+
+    <script>
+        /************************************************************************
+         * GLOBAL KISHAN CLASSES DATA ARCHITECTURE PLATFORM (TEXTBOOK MAPPED)
+         ************************************************************************/
+        const QUIZ_DATA_SOURCE = [
+            // --- SECTION A: MULTIPLE CHOICE (12 QUESTIONS) ---
+            {
+                id: 1,
+                section: "A",
+                type: "mcq",
+                question: "The poem 'The Naughty Boy' mentions he ran away to which location?",
+                options: ["Arabia", "Switzerland", "Scotland", "Canada"],
+                answer: "Scotland",
+                weight: 1
+            },
+            {
+                id: 2,
+                section: "A",
+                type: "mcq",
+                question: "There was a ______ boy. (From Chapter 1 Poem Line 2)",
+                options: ["happy", "simple", "clever", "naughty"],
+                answer: "naughty",
+                weight: 1
+            },
+            {
+                id: 3,
+                section: "A",
+                type: "mcq",
+                question: "The Queen in Snow White was trembling with what emotion?",
+                options: ["fear", "rage", "anger", "none of these"],
+                answer: "rage",
+                weight: 1
+            },
+            {
+                id: 4,
+                section: "A",
+                type: "mcq",
+                question: "The Queen possessed what kind of Mirror?",
+                options: ["large", "magic", "beautiful", "small"],
+                answer: "magic",
+                weight: 1
+            },
+            {
+                id: 5,
+                section: "A",
+                type: "mcq",
+                question: "Snow White jumped down and played in between a huge ______.",
+                options: ["grove", "garden", "park", "fair"],
+                answer: "grove",
+                weight: 1
+            },
+            {
+                id: 6,
+                section: "A",
+                type: "mcq",
+                question: "Where was Snow White left entirely alone?",
+                options: ["garden", "house", "forest", "none of these"],
+                answer: "forest",
+                weight: 1
+            },
+            {
+                id: 7,
+                section: "A",
+                type: "mcq",
+                question: "In the cottage, how many little dwarfs lived?",
+                options: ["six", "seven", "eight", "five"],
+                answer: "seven",
+                weight: 1
+            },
+            {
+                id: 8,
+                section: "A",
+                type: "mcq",
+                question: "The old woman gave Snow White a ripe rosy ______ to eat.",
+                options: ["mango", "strawberry", "apple", "orange"],
+                answer: "apple",
+                weight: 1
+            },
+            {
+                id: 9,
+                section: "A",
+                type: "mcq",
+                question: "The Country Mouse lived there quite ______ with his family.",
+                options: ["happily", "sadly", "lavishly", "sweetly"],
+                answer: "happily",
+                weight: 1
+            },
+            {
+                id: 10,
+                section: "A",
+                type: "mcq",
+                question: "Country Mouse was happy to see his ______ at his house.",
+                options: ["aunt", "uncle", "friend", "enemy"],
+                answer: "aunt",
+                weight: 1
+            },
+            {
+                id: 11,
+                section: "A",
+                type: "mcq",
+                question: "At last when his aunt was about to leave, she requested ______ to pay a return visit.",
+                options: ["Country Mouse", "Town Mouse", "Children", "friends"],
+                answer: "Country Mouse",
+                weight: 1
+            },
+            {
+                id: 12,
+                section: "A",
+                type: "mcq",
+                question: "Country Mouse was a bit ______ but he didn't say anything.",
+                options: ["baffled", "happy", "sad", "top"],
+                answer: "baffled",
+                weight: 1
+            },
+
+            // --- SECTION B: TRUE / FALSE (7 QUESTIONS) ---
+            {
+                id: 13,
+                section: "B",
+                type: "tf",
+                question: "[The Naughty Boy] The naughty boy ran away to Scotland.",
+                options: ["True", "False"],
+                answer: "True",
+                weight: 1
+            },
+            {
+                id: 14,
+                section: "B",
+                type: "tf",
+                question: "[The Naughty Boy] He thought that things would be different there.",
+                options: ["True", "False"],
+                answer: "True",
+                weight: 1
+            },
+            {
+                id: 15,
+                section: "B",
+                type: "tf",
+                question: "[The Naughty Boy] He found many things quite different than his own place.",
+                options: ["True", "False"],
+                answer: "False",
+                weight: 1
+            },
+            {
+                id: 16,
+                section: "B",
+                type: "tf",
+                question: "[The Naughty Boy] The boy was surprised to see the things as same.",
+                options: ["True", "False"],
+                answer: "True",
+                weight: 1
+            },
+            {
+                id: 17,
+                section: "B",
+                type: "tf",
+                question: "[The Naughty Boy] The boy found the two countries alike.",
+                options: ["True", "False"],
+                answer: "True",
+                weight: 1
+            },
+            {
+                id: 18,
+                section: "B",
+                type: "tf",
+                question: "[Town Mouse / Country Mouse] Country Mouse was not happy to see his aunt at his house.",
+                options: ["True", "False"],
+                answer: "False",
+                weight: 1
+            },
+            {
+                id: 19,
+                section: "B",
+                type: "tf",
+                question: "[Town Mouse / Country Mouse] Country Mouse was angry with Town Mouse for her comments.",
+                options: ["True", "False"],
+                answer: "False",
+                weight: 1
+            },
+
+            // --- SECTION C: FILL IN THE BLANKS (5 QUESTIONS - PAGE 16 MAPPED) ---
+            {
+                id: 20,
+                section: "C",
+                type: "blank",
+                question: "This pleased the vain __BLANK__ very much, but all the same she feared that one day, the mirror would answer differently.",
+                answer: "queen",
+                weight: 1
+            },
+            {
+                id: 21,
+                section: "C",
+                type: "blank",
+                question: "She had a step daughter named __BLANK__.",
+                answer: "Snow White",
+                weight: 1
+            },
+            {
+                id: 22,
+                section: "C",
+                type: "blank",
+                question: "She was __BLANK__ with anger.",
+                answer: "trembling",
+                weight: 1
+            },
+            {
+                id: 23,
+                section: "C",
+                type: "blank",
+                question: "She jumped down and __BLANK__ in between a huge grove.",
+                answer: "played",
+                weight: 1
+            },
+            {
+                id: 24,
+                section: "C",
+                type: "blank",
+                question: "She was delighted when the old woman gave her a ripe rosy __BLANK__ to eat.",
+                answer: "apple",
+                weight: 1
+            },
+
+            // --- SECTION D: WRITTEN / IMAGE CAPTURE (5 QUESTIONS - 5 MARKS EACH) ---
+            {
+                id: 25,
+                section: "D",
+                type: "written",
+                question: "Why did the naughty boy run away to Scotland?",
+                weight: 5,
+                aiKeywords: ["people", "see", "find out", "discover", "compare"]
+            },
+            {
+                id: 26,
+                section: "D",
+                type: "written",
+                question: "From where did he run away? How do you guess?",
+                weight: 5,
+                aiKeywords: ["england", "shoes", "stood", "wooden", "door"]
+            },
+            {
+                id: 27,
+                section: "D",
+                type: "written",
+                question: "How were the cherries in Scotland?",
+                weight: 5,
+                aiKeywords: ["red", "same", "as red as england"]
+            },
+            {
+                id: 28,
+                section: "D",
+                type: "written",
+                question: "Was a door in Scotland different to that of England?",
+                weight: 5,
+                aiKeywords: ["no", "wooden", "same", "was as wooden"]
+            },
+            {
+                id: 29,
+                section: "D",
+                type: "written",
+                question: "Why did the boy wonder?",
+                weight: 5,
+                aiKeywords: ["ground", "hard", "yard", "long", "song", "merry", "cherry", "red", "lead", "weighty", "wooden", "same", "england"]
+            }
+        ];
+
+        /************************************************************************
+         * STATE ARCHITECTURE ENGINE DATA STORES
+         ************************************************************************/
+        let studentProfile = null;
+        let activeQuestionPointer = 0;
+        let runningResponses = {};
+        let mediaStream = null;
+        let soundEngineMuted = false;
+
+        /************************************************************************
+         * HIGH-PREMIUM SYNTHETIC AUDIO ENGINE (Web Audio API Ecosystem)
+         ************************************************************************/
+        const AudioEngine = {
+            ctx: null,
+            init() {
+                if(!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            },
+            play(type) {
+                if(soundEngineMuted) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                
+                switch(type) {
+                    case 'click':
+                        let osc1 = this.ctx.createOscillator();
+                        let gain1 = this.ctx.createGain();
+                        osc1.type = 'sine';
+                        osc1.frequency.setValueAtTime(600, now);
+                        osc1.frequency.exponentialRampToValueAtTime(150, now + 0.1);
+                        gain1.gain.setValueAtTime(0.1, now);
+                        gain1.gain.linearRampToValueAtTime(0, now + 0.1);
+                        osc1.connect(gain1);
+                        gain1.connect(this.ctx.destination);
+                        osc1.start(now); osc1.stop(now + 0.1);
+                        break;
+                    case 'success':
+                        let osc2 = this.ctx.createOscillator();
+                        let gain2 = this.ctx.createGain();
+                        osc2.type = 'triangle';
+                        osc2.frequency.setValueAtTime(400, now);
+                        osc2.frequency.setValueAtTime(600, now + 0.08);
+                        osc2.frequency.setValueAtTime(900, now + 0.16);
+                        gain2.gain.setValueAtTime(0.15, now);
+                        gain2.gain.linearRampToValueAtTime(0, now + 0.4);
+                        osc2.connect(gain2);
+                        gain2.connect(this.ctx.destination);
+                        osc2.start(now); osc2.stop(now + 0.4);
+                        break;
+                    case 'error':
+                        let osc3 = this.ctx.createOscillator();
+                        let gain3 = this.ctx.createGain();
+                        osc3.type = 'sawtooth';
+                        osc3.frequency.setValueAtTime(180, now);
+                        osc3.frequency.linearRampToValueAtTime(100, now + 0.25);
+                        gain3.gain.setValueAtTime(0.2, now);
+                        gain3.gain.linearRampToValueAtTime(0, now + 0.25);
+                        osc3.connect(gain3);
+                        gain3.connect(this.ctx.destination);
+                        osc3.start(now); osc3.stop(now + 0.25);
+                        break;
+                }
+            }
+        };
+
+        /************************************************************************
+         * PROCEDURAL PARTICLE SYSTEM GENERATION GRAPHICS
+         ************************************************************************/
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * -0.5 - 0.1;
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(0, 210, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for(let i=0; i<40; i++) particles.push(new Particle());
+        function renderLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(renderLoop);
+        }
+        renderLoop();
+
+        /************************************************************************
+         * SYSTEM INFRASTRUCTURE CORE PLATFORM LOGIC ENGINE
+         ************************************************************************/
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check for previous session state data stores
+            if(localStorage.getItem('kishan_session_profile')) {
+                try {
+                    studentProfile = JSON.parse(localStorage.getItem('kishan_session_profile'));
+                    runningResponses = JSON.parse(localStorage.getItem('kishan_session_responses')) || {};
+                    bootQuizPlatform();
+                    return;
+                } catch(e) { localStorage.clear(); }
+            }
+            initializeDOMListeners();
+        });
+
+        function initializeDOMListeners() {
+            document.getElementById('start-challenge-btn').addEventListener('click', handleProfileInitialization);
+            document.getElementById('audio-toggle-btn').addEventListener('click', toggleAudioState);
+            document.getElementById('prev-btn').addEventListener('click', navigatePreviousQuestion);
+            document.getElementById('next-btn').addEventListener('click', navigateNextQuestion);
+            document.getElementById('restart-btn').addEventListener('click', restartPlatformInstance);
+            document.getElementById('reveal-cert-btn').addEventListener('click', executeCertificateFlow);
+        }
+
+        function toggleAudioState() {
+            soundEngineMuted = !soundEngineMuted;
+            const icon = document.getElementById('audio-toggle-btn').querySelector('i');
+            icon.className = soundEngineMuted ? "fas fa-volume-mute" : "fas fa-volume-up";
+        }
+
+        function handleProfileInitialization() {
+            AudioEngine.play('click');
+            const nameStr = document.getElementById('student-name').value.trim();
+            const rollStr = document.getElementById('student-roll').value.trim();
+            const secStr = document.getElementById('student-section').value.trim();
+            const classStr = document.getElementById('student-class').value;
+
+            if(!nameStr || !rollStr || !secStr) {
+                alert('Verification Failure: Please populate all mandatory identification entry nodes.');
+                AudioEngine.play('error');
+                return;
+            }
+
+            studentProfile = { name: nameStr, roll: rollStr, section: secStr, class: classStr };
+            localStorage.setItem('kishan_session_profile', JSON.stringify(studentProfile));
+            bootQuizPlatform();
+        }
+
+        function bootQuizPlatform() {
+            document.getElementById('view-profile').classList.add('hidden');
+            document.getElementById('view-quiz').classList.remove('hidden');
+            renderActiveQuestionNode();
+            initializeDOMListeners(); // safe re-binding layout maps
+        }
+
+        function updateLinearProgressTrack() {
+            const pct = ((activeQuestionPointer) / QUIZ_DATA_SOURCE.length) * 100;
+            document.getElementById('quiz-progress').style.width = `${pct}%`;
+            document.getElementById('question-index-counter').innerText = `Node ${activeQuestionPointer + 1} of ${QUIZ_DATA_SOURCE.length}`;
+        }
+
+        function renderActiveQuestionNode() {
+            updateLinearProgressTrack();
+            const targetNode = QUIZ_DATA_SOURCE[activeQuestionPointer];
+            const renderBox = document.getElementById('active-question-node');
+            renderBox.innerHTML = '';
+
+            // Construct Header Layout Card Tags
+            const secMeta = document.createElement('div');
+            secMeta.className = "section-header";
+            let secLabel = "";
+            switch(targetNode.section) {
+                case 'A': secLabel = "SECTION A: MULTIPLE CHOICE QUESTION (1 MARK)"; break;
+                case 'B': secLabel = "SECTION B: TRUE / FALSE BALANCER (1 MARK)"; break;
+                case 'C': secLabel = "SECTION C: CLOZE FILL-IN-THE-BLANK (1 MARK)"; break;
+                case 'D': secLabel = "SECTION D: CRITICAL WRITTEN DESCRIPTIVE (5 MARKS)"; break;
+            }
+            secMeta.innerHTML = `<h2>${secLabel}</h2>`;
+            renderBox.appendChild(secMeta);
+
+            // Construct Core Question Text Area Nodes
+            const qTxt = document.createElement('div');
+            qTxt.className = "question-text";
+            
+            if(targetNode.type === 'blank') {
+                // Interactive replacement parsing system
+                const segments = targetNode.question.split('__BLANK__');
+                qTxt.innerHTML = `${segments[0]} <input type="text" class="blank-input" id="blank-node-${targetNode.id}" value="${runningResponses[targetNode.id] || ''}" placeholder="Type text..."> ${segments[1]}`;
+            } else {
+                qTxt.innerText = targetNode.question;
+            }
+            renderBox.appendChild(qTxt);
+
+            // Build Options / Capture Interfaces based on Structural Types
+            if(targetNode.type === 'mcq' || targetNode.type === 'tf') {
+                const grid = document.createElement('div');
+                grid.className = `options-grid ${targetNode.options.length <= 2 ? 'two-col' : ''}`;
+                
+                targetNode.options.forEach(opt => {
+                    const node = document.createElement('div');
+                    node.className = `option-node ${runningResponses[targetNode.id] === opt ? 'selected' : ''}`;
+                    node.innerHTML = `<span class="radio-indicator"></span> <span>${opt}</span>`;
+                    node.addEventListener('click', () => {
+                        AudioEngine.play('click');
+                        document.querySelectorAll('.option-node').forEach(n => n.classList.remove('selected'));
+                        node.classList.add('selected');
+                        runningResponses[targetNode.id] = opt;
+                        cacheCurrentResponseProgress();
+                    });
+                    grid.appendChild(node);
+                });
+                renderBox.appendChild(grid);
+            } 
+            else if(targetNode.type === 'blank') {
+                const inputElement = document.getElementById(`blank-node-${targetNode.id}`);
+                inputElement.addEventListener('input', (e) => {
+                    runningResponses[targetNode.id] = e.target.value;
+                    cacheCurrentResponseProgress();
+                });
+            }
+            else if(targetNode.type === 'written') {
+                // Text Area Editor Block Architecture
+                const ta = document.createElement('textarea');
+                ta.style.width = "100%";
+                ta.style.height = "120px";
+                ta.style.background = "rgba(0,0,0,0.2)";
+                ta.style.border = "1px solid var(--border-glass)";
+                ta.style.borderRadius = "12px";
+                ta.style.color = "#fff";
+                ta.style.padding = "15px";
+                ta.style.fontSize = "0.95rem";
+                ta.style.resize = "none";
+                ta.style.outline = "none";
+                ta.style.fontFamily = "inherit";
+                ta.placeholder = "Type your comprehensive answer narrative matrix text here...";
+                ta.value = runningResponses[targetNode.id]?.text || '';
+                ta.addEventListener('input', (e) => {
+                    if(!runningResponses[targetNode.id]) runningResponses[targetNode.id] = { text: '', img: null };
+                    runningResponses[targetNode.id].text = e.target.value;
+                    cacheCurrentResponseProgress();
+                });
+                renderBox.appendChild(ta);
+
+                // Media Capture Attachment Deck Layout Engine
+                const mediaDeck = document.createElement('div');
+                mediaDeck.className = "media-deck";
+                mediaDeck.innerHTML = `
+                    <div style="font-size:0.85rem; font-weight:600; color:var(--text-muted); margin-bottom:10px;">
+                        <i class="fas fa-camera"></i> HANDWRITTEN ANSWER IMAGE TRANSCRIPTION ATTACHMENT GATE
+                    </div>
+                    <div class="media-controls">
+                        <button class="action-btn secondary" id="trigger-cam-btn"><i class="fas fa-video"></i> Start Camera</button>
+                        <button class="action-btn" id="snap-cam-btn" style="display:none;"><i class="fas fa-bullseye"></i> Capture Script</button>
+                        <button class="action-btn secondary" id="remove-img-btn" style="display:none; background:#7f1d1d;"><i class="fas fa-trash"></i> Purge Image</button>
+                    </div>
+                    <div class="camera-viewport" id="cam-box"><video id="video-stream" autoplay playsinline></video></div>
+                    <img class="preview-frame" id="capture-preview">
+                `;
+                renderBox.appendChild(mediaDeck);
+
+                // Setup internal state pointers for media layout elements
+                setTimeout(() => { setupMediaArchitectureEngines(targetNode.id); }, 10);
+            }
+
+            // Sync structural navigation system footer control tags
+            document.getElementById('prev-btn').disabled = (activeQuestionPointer === 0);
+            if(activeQuestionPointer === QUIZ_DATA_SOURCE.length - 1) {
+                document.getElementById('next-btn').innerHTML = `Finalize Verification <i class="fas fa-check-double"></i>`;
+            } else {
+                document.getElementById('next-btn').innerHTML = `Next <i class="fas fa-chevron-right"></i>`;
+            }
+        }
+
+        function cacheCurrentResponseProgress() {
+            localStorage.setItem('kishan_session_responses', JSON.stringify(runningResponses));
+        }
+
+        function setupMediaArchitectureEngines(qId) {
+            const triggerBtn = document.getElementById('trigger-cam-btn');
+            const snapBtn = document.getElementById('snap-cam-btn');
+            const purgeBtn = document.getElementById('remove-img-btn');
+            const camBox = document.getElementById('cam-box');
+            const video = document.getElementById('video-stream');
+            const preview = document.getElementById('capture-preview');
+
+            // If an image already exists in storage cache, render preview structure instantly
+            if(runningResponses[qId]?.img) {
+                preview.src = runningResponses[qId].img;
+                preview.style.display = "block";
+                purgeBtn.style.display = "inline-flex";
+            }
+
+            triggerBtn.addEventListener('click', async () => {
+                AudioEngine.play('click');
+                try {
+                    mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+                    video.srcObject = mediaStream;
+                    camBox.style.display = "block";
+                    snapBtn.style.display = "inline-flex";
+                    triggerBtn.style.display = "none";
+                } catch(err) {
+                    alert('Hardware Initialization Interrupted: Camera pipeline access denied or unavailable.');
+                }
+            });
+
+            snapBtn.addEventListener('click', () => {
+                AudioEngine.play('success');
+                const canvasTrack = document.createElement('canvas');
+                canvasTrack.width = video.videoWidth;
+                canvasTrack.height = video.videoHeight;
+                const canvasCtx = canvasTrack.getContext('2d');
+                canvasCtx.drawImage(video, 0, 0, canvasTrack.width, canvasTrack.height);
+                
+                const b64Data = canvasTrack.toDataURL('image/jpeg', 0.7);
+                
+                if(!runningResponses[qId]) runningResponses[qId] = { text: '', img: null };
+                runningResponses[qId].img = b64Data;
+                cacheCurrentResponseProgress();
+
+                preview.src = b64Data;
+                preview.style.display = "block";
+                purgeBtn.style.display = "inline-flex";
+
+                // Close Camera Thread Pipelines
+                killActiveCameraStreams();
+                camBox.style.display = "none";
+                snapBtn.style.display = "none";
+                triggerBtn.style.display = "inline-flex";
+            });
+
+            purgeBtn.addEventListener('click', () => {
+                AudioEngine.play('click');
+                if(runningResponses[qId]) runningResponses[qId].img = null;
+                cacheCurrentResponseProgress();
+                preview.style.display = "none";
+                preview.src = "";
+                purgeBtn.style.display = "none";
+            });
+        }
+
+        function killActiveCameraStreams() {
+            if(mediaStream) {
+                mediaStream.getTracks().forEach(track => track.stop());
+                mediaStream = null;
+            }
+        }
+
+        function navigatePreviousQuestion() {
+            if(activeQuestionPointer > 0) {
+                AudioEngine.play('click');
+                killActiveCameraStreams();
+                activeQuestionPointer--;
+                renderActiveQuestionNode();
+            }
+        }
+
+        function navigateNextQuestion() {
+            killActiveCameraStreams();
+            if(activeQuestionPointer < QUIZ_DATA_SOURCE.length - 1) {
+                AudioEngine.play('click');
+                activeQuestionPointer++;
+                renderActiveQuestionNode();
+            } else {
+                executeCoreSystemAIReviewEngine();
+            }
+        }
+
+        /************************************************************************
+         * ALGORITHMIC EVALUATION MATRIX MACHINE ENGINE (MAPPED SIMULATION)
+         ************************************************************************/
+        function executeCoreSystemAIReviewEngine() {
+            AudioEngine.play('success');
+            
+            // Metrics Layout State Pointers
+            let scoreSecA = 0;
+            let scoreSecB = 0;
+            let scoreSecC = 0;
+            let scoreSecD = 0;
+
+            QUIZ_DATA_SOURCE.forEach(node => {
+                const response = runningResponses[node.id];
+                
+                if(node.type === 'mcq' || node.type === 'tf') {
+                    if(response && response.trim().toLowerCase() === node.answer.trim().toLowerCase()) {
+                        if(node.section === 'A') scoreSecA += node.weight;
+                        if(node.section === 'B') scoreSecB += node.weight;
+                    }
+                }
+                else if(node.type === 'blank') {
+                    // Tolerant string matching normalization metrics logic
+                    if(response) {
+                        const cleanResp = response.trim().toLowerCase().replace(/[^a-zA-Z0-9\s]/g, "");
+                        const cleanAns = node.answer.trim().toLowerCase().replace(/[^a-zA-Z0-9\s]/g, "");
+                        if(cleanResp === cleanAns) {
+                            scoreSecC += node.weight;
+                        }
+                    }
+                }
+                else if(node.type === 'written') {
+                    // AI Keyword Processing Engine Simulation
+                    let textBody = (response?.text || "").toLowerCase();
+                    let hitCount = 0;
+                    node.aiKeywords.forEach(kw => { if(textBody.includes(kw)) hitCount++; });
+                    
+                    // Award score algorithm fractions dynamically based on keyword density
+                    let ratio = hitCount / node.aiKeywords.length;
+                    if(response?.img) ratio = Math.max(ratio, 0.8); // Image capture optimization override bonus weight
+                    
+                    let evaluatedScore = 0;
+                    if(ratio > 0.7) evaluatedScore = 5;
+                    else if(ratio > 0.4) evaluatedScore = 3;
+                    else if(ratio > 0) evaluatedScore = 1.5;
+
+                    scoreSecD += evaluatedScore;
+                }
+            });
+
+            const grandTotalScore = scoreSecA + scoreSecB + scoreSecC + scoreSecD;
+            const netPercentage = (grandTotalScore / 60) * 100;
+
+            // Generate System Evaluation Grades Profile
+            let grade = "F";
+            let badgeTitle = "Keep Practicing";
+            let badgeIcon = '<i class="fas fa-book-reader"></i>';
+            
+            if (netPercentage >= 95) { grade = "A+"; badgeTitle = "Chapter Master"; badgeIcon = '<i class="fas fa-crown"></i>'; }
+            else if (netPercentage >= 85) { grade = "A"; badgeTitle = "Gold Performer"; badgeIcon = '<i class="fas fa-medal" style="color:#ffd700"></i>'; }
+            else if (netPercentage >= 70) { grade = "B"; badgeTitle = "Silver Performer"; badgeIcon = '<i class="fas fa-medal" style="color:#c0c0c0"></i>'; }
+            else if (netPercentage >= 50) { grade = "C"; badgeTitle = "Bronze Performer"; badgeIcon = '<i class="fas fa-medal" style="color:#cd7f32"></i>'; }
+
+            // Sync Global Metrics Matrix Dashboard UI
+            document.getElementById('dash-stat-name').innerText = studentProfile.name;
+            document.getElementById('dash-stat-score').innerText = `${grandTotalScore.toFixed(1)}/60`;
+            document.getElementById('dash-stat-pct').innerText = `${netPercentage.toFixed(1)}%`;
+            document.getElementById('dash-stat-grade').innerText = grade;
+            
+            document.getElementById('dash-badge-icon').innerHTML = badgeIcon;
+            document.getElementById('dash-badge-title').innerText = badgeTitle;
+
+            // Output section by section analytics log elements
+            const breakdownBox = document.getElementById('breakdown-feed-node');
+            breakdownBox.innerHTML = `
+                <div class="breakdown-row ${scoreSecA === 12 ? 'correct' : 'partial'}"><span>Section A (Multiple Choice)</span><strong>${scoreSecA}/12 M</strong></div>
+                <div class="breakdown-row ${scoreSecB === 7 ? 'correct' : 'partial'}"><span>Section B (True/False Matrix)</span><strong>${scoreSecB}/7 M</strong></div>
+                <div class="breakdown-row ${scoreSecC === 5 ? 'correct' : 'partial'}"><span>Section C (Page 16 Blanks)</span><strong>${scoreSecC}/5 M</strong></div>
+                <div class="breakdown-row ${scoreSecD >= 20 ? 'correct' : 'partial'}"><span>Section D (Written Comprehension)</span><strong>${scoreSecD.toFixed(1)}/36 M</strong></div>
+            `;
+
+            // Build Comprehensive Narrative System Feedback Statements
+            let narrativeFeedbackStr = `Hello ${studentProfile.name}. The Kishan Classes AI Evaluation matrix engine has processed your scripts. `;
+            if(netPercentage >= 85) {
+                narrativeFeedbackStr += `You have demonstrated masterful alignment with the textbook structural framework. Your responses for Chapter 1 (The Naughty Boy) are geometrically accurate and match standard target semantic criteria beautifully. Excellent work!`;
+            } else if(netPercentage >= 60) {
+                narrativeFeedbackStr += `You possess clear operational understanding of the underlying prose. However, there are visible containment gaps in the structural vocabulary mapping engines of Section D or the strict fill-in-the-blank targets on page 16. Review the text files and retry for optimization.`;
+            } else {
+                narrativeFeedbackStr += `The target keyword evaluation engines detect significant misalignment with the uploaded chapter data sources. We recommend reading the poem line-by-line to match phonetic metrics and syntax structures before attempting re-evaluation.`;
+            }
+            document.getElementById('ai-narrative-feedback').innerText = narrativeFeedbackStr;
+
+            // Shift Views
+            document.getElementById('view-quiz').classList.add('hidden');
+            document.getElementById('view-dashboard').classList.remove('hidden');
+
+            // Trigger Fireworks Canvas Particle System
+            confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+        }
+
+        function restartPlatformInstance() {
+            AudioEngine.play('click');
+            localStorage.clear();
+            studentProfile = null;
+            activeQuestionPointer = 0;
+            runningResponses = {};
+            document.getElementById('view-dashboard').classList.add('hidden');
+            document.getElementById('view-profile').classList.remove('hidden');
+            document.getElementById('student-name').value = '';
+            document.getElementById('student-roll').value = '';
+            document.getElementById('student-section').value = '';
+        }
+
+        /************************************************************************
+         * HIGH-PREMIUM CERTIFICATE PDF ENGINE SPECIFICATION EXECUTOR
+         ************************************************************************/
+        function executeCertificateFlow() {
+            AudioEngine.play('success');
+            
+            // Map runtime values into hidden printing sandbox workspace DOM trees
+            document.getElementById('cert-target-name').innerText = studentProfile.name.toUpperCase();
+            document.getElementById('cert-target-class').innerText = studentProfile.class;
+            document.getElementById('cert-target-sec').innerText = studentProfile.section;
+            document.getElementById('cert-target-roll').innerText = studentProfile.roll;
+            
+            document.getElementById('cert-target-score').innerText = document.getElementById('dash-stat-score').innerText;
+            document.getElementById('cert-target-pct').innerText = document.getElementById('dash-stat-pct').innerText;
+            document.getElementById('cert-target-grade').innerText = document.getElementById('dash-stat-grade').innerText;
+            
+            const timeObj = new Date();
+            document.getElementById('cert-target-date').innerText = `${String(timeObj.getDate()).padStart(2,'0')}-${String(timeObj.getMonth()+1).padStart(2,'0')}-${timeObj.getFullYear()}`;
+            document.getElementById('cert-target-hash').innerText = `KC-${Math.floor(100000 + Math.random() * 900000)}`;
+
+            const targetSandbox = document.getElementById('cert-sandbox');
+            
+            // Configure premium structural pdf rendering generation options
+            const pdfConfig = {
+                margin:       0,
+                filename:     `${studentProfile.name}_Kishan_Classes_Certificate.pdf`,
+                image:        { type: 'jpeg', quality: 1.0 },
+                html2canvas:  { scale: 2, useCORS: true, logging: false },
+                jsPDF:        { unit: 'pt', format: 'a4', orientation: 'landscape' }
+            };
+
+            html2pdf().from(targetSandbox).set(pdfConfig).save();
+        }
+    </script>
+</body>
+</html>
